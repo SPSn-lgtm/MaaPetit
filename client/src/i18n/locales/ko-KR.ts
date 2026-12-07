@@ -1554,6 +1554,8 @@ export default {
 
   // 작물·퇴비 플래닝 워크벤치
   cropWorkbench: {
+    exactFertilizerTier: '목표 생산량과 정확히 일치',
+    fertilizerTierDiffers: '실제 생산량이 목표 {{count}}포대와 다릅니다',
     title: '작물·퇴비 플래닝 워크벤치',
     subtitle: '빛나는 과일왕 68종 변이 조회 · 퇴비통 N-P-K 정밀 배합 · 글렌의 시장 수익 · 도감 153종 및 12레벨 로드맵',
     closeAria: '작물·퇴비 워크벤치 닫기',
@@ -1616,7 +1618,7 @@ export default {
     customInputTitle: '가방 재료 직접 선택 (품목 × 등급별 미세 조정)',
     clearAll: '비우기',
     scoreShort: '일반={{val}}점',
-    recommendedCombosTitle: '저비용 정밀 등급 추천 조합 (목표 {{bags}}포대)',
+    recommendedCombosTitle: '저비용 비료 추천 조합 (목표 {{bags}}포대)',
     applyCombo: '적용',
     overflowShort: '초과 {{val}}점',
     fertPitfallsTitle: '비료 3종 숨은 조건 및 주의사항',

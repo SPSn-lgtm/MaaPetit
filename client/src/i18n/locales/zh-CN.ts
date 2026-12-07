@@ -1555,6 +1555,8 @@ export default {
 
   // 农作物与堆肥规划工作台
   cropWorkbench: {
+    exactFertilizerTier: '恰好达到目标档位',
+    fertilizerTierDiffers: '实际产量与目标 {{count}} 袋不同',
     title: '农作物与堆肥规划工作台',
     subtitle: '68 种焕彩果王诱变速查 · 肥料桶 N-P-K 精准配比 · 格连菜市收益 · 153 种图鉴与 12 级路线',
     closeAria: '关闭农作物与堆肥工作台',

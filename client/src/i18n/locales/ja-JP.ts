@@ -1568,6 +1568,8 @@ export default {
 
   // 作物・堆肥プランナーワークベンチ
   cropWorkbench: {
+    exactFertilizerTier: '目標の袋数にぴったり一致',
+    fertilizerTierDiffers: '実際の袋数が目標の {{count}} 袋と異なります',
     title: '作物・堆肥プランナーワークベンチ',
     subtitle: '68 種の輝くフルーツキング誘発検索 · 肥料バケツ N-P-K 配合計算 · グレンの市場収益 · 153 種図鑑＆Lv.1〜12 ロードマップ',
     closeAria: '作物・堆肥ワークベンチを閉じる',
@@ -1630,7 +1632,7 @@ export default {
     customInputTitle: '手持ち素材をカスタム投入（分類 × 品質で調整）',
     clearAll: 'クリア',
     scoreShort: '並={{val}}pt',
-    recommendedCombosTitle: '低コストぴったり配合おすすめ（目標 {{bags}} 袋）',
+    recommendedCombosTitle: 'おすすめの低コスト肥料配合（目標 {{bags}} 袋）',
     applyCombo: '一括入力',
     overflowShort: '余剰 {{val}} pt',
     fertPitfallsTitle: '3 種の肥料の隠し条件と注意点',

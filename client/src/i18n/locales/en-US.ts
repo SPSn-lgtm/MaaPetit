@@ -1609,6 +1609,8 @@ export default {
 
   // Crop & Compost Workbench
   cropWorkbench: {
+    exactFertilizerTier: 'Exact target tier',
+    fertilizerTierDiffers: 'Yield differs from the target of {{count}} bags',
     title: 'Crop & Compost Workbench',
     subtitle: '68 Radiant King mutations · N-P-K compost calculator · Crop Market profit · 153-fruit index & Lv.1-12 roadmap',
     closeAria: 'Close Crop & Compost Workbench',
@@ -1671,7 +1673,7 @@ export default {
     customInputTitle: 'Custom Compost Inputs (Category × Quality)',
     clearAll: 'Clear',
     scoreShort: 'Nml={{val}}pt',
-    recommendedCombosTitle: 'Low-Cost Exact-Tier Presets (Target {{bags}} Bags)',
+    recommendedCombosTitle: 'Low-Cost Fertilizer Presets (Target {{bags}} Bags)',
     applyCombo: 'Load',
     overflowShort: 'Overflow {{val}}',
     fertPitfallsTitle: 'Fertilizer Hidden Thresholds & Pitfalls',

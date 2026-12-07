@@ -1531,6 +1531,8 @@ export default {
 
   // 農作物與堆肥規劃工作台
   cropWorkbench: {
+    exactFertilizerTier: '恰好達到目標檔位',
+    fertilizerTierDiffers: '實際產量與目標 {{count}} 袋不同',
     title: '農作物與堆肥規劃工作台',
     subtitle: '68 種煥彩果王誘變速查 · 肥料桶 N-P-K 精準配比 · 格連菜市收益 · 153 種圖鑑與 12 級路線',
     closeAria: '關閉農作物與堆肥工作台',
@@ -1593,7 +1595,7 @@ export default {
     customInputTitle: '自選背包原料（依品類 × 品質微調）',
     clearAll: '清空',
     scoreShort: '普={{val}}分',
-    recommendedCombosTitle: '一鍵低成本湊檔推薦（目標 {{bags}} 袋）',
+    recommendedCombosTitle: '一鍵套用低成本肥料配方（目標 {{bags}} 袋）',
     applyCombo: '一鍵填入',
     overflowShort: '溢出 {{val}} 分',
     fertPitfallsTitle: '3 種肥料隱藏門檻與使用避坑',
