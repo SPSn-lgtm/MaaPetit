@@ -20,6 +20,13 @@ class TestConfigAndWindowConsistency(unittest.TestCase):
     def test_interface_imports_and_presets_valid(self) -> None:
         interface = json.loads((ROOT / "interface.json").read_text(encoding="utf-8"))
         all_tasks: set[str] = set()
+        task_sources: list[tuple[str, dict]] = []
+        pipeline_entries = {
+            node
+            for pipeline in (ROOT / "resource" / "pipeline").rglob("*.json")
+            for node in json.loads(pipeline.read_text(encoding="utf-8"))
+            if not node.startswith("$")
+        }
         all_options: set[str] = set()
         presets: list[dict] = []
 
@@ -29,8 +36,15 @@ class TestConfigAndWindowConsistency(unittest.TestCase):
             data = json.loads(path.read_text(encoding="utf-8"))
             for task in data.get("task", []):
                 all_tasks.add(task["name"])
+                task_sources.append((rel, task))
             all_options.update(data.get("option", {}).keys())
             presets.extend(data.get("preset", []))
+
+        for rel, task in task_sources:
+            context = f"{rel}: task {task['name']!r}"
+            self.assertIn(task.get("entry"), pipeline_entries, f"{context} has an unknown entry")
+            for option in task.get("option", []):
+                self.assertIn(option, all_options, f"{context} references unknown option {option!r}")
 
         self.assertIn("fishing_spot", all_tasks)
         self.assertIn("fishing_coastal", all_tasks)
