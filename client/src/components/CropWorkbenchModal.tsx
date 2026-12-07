@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
+import { useSaveWorkbenchProgress } from '@/hooks/useSaveWorkbenchProgress';
 import clsx from 'clsx';
 import {
   AlertTriangle,
@@ -181,13 +182,7 @@ export function CropWorkbenchModal({
     };
   }, [open, onClose]);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(CROP_OWNED_KEY, JSON.stringify(Array.from(ownedFruits)));
-    } catch {
-      // 忽略存储限制
-    }
-  }, [ownedFruits]);
+  const saveFailed = useSaveWorkbenchProgress(CROP_OWNED_KEY, ownedFruits, open);
 
   useEffect(() => {
     try {
@@ -334,6 +329,11 @@ export function CropWorkbenchModal({
       }}
     >
       <div className="flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-border bg-bg-secondary shadow-2xl">
+        {saveFailed && (
+          <p role="alert" className="border-b border-warning/30 bg-warning/10 px-6 py-2 text-sm text-warning">
+            {t('common.workbenchSaveFailed')}
+          </p>
+        )}
         {/* 顶部标题栏 + 页签切换 */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border bg-bg-secondary px-6 py-4">
           <div className="flex items-center gap-3.5 min-w-0">

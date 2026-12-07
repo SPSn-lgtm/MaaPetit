@@ -1,6 +1,7 @@
 export default {
   // Common
   common: {
+    workbenchSaveFailed: 'Collection progress could not be saved. Your changes may be lost when the app closes.',
     confirm: 'Confirm',
     cancel: 'Cancel',
     undo: 'Undo',

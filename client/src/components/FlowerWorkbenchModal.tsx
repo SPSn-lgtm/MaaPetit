@@ -1,6 +1,7 @@
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
+import { useSaveWorkbenchProgress } from '@/hooks/useSaveWorkbenchProgress';
 import clsx from 'clsx';
 import {
   AlertTriangle,
@@ -344,13 +345,7 @@ export function FlowerWorkbenchModal({
   const [manualCells, setManualCells] = useState<Array<FlowerPlantCell | null> | null>(null);
   const [isPainting, setIsPainting] = useState(false);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(OWNED_STORAGE_KEY, JSON.stringify(Array.from(owned)));
-    } catch {
-      // 忽略存储限制
-    }
-  }, [owned]);
+  const saveFailed = useSaveWorkbenchProgress(OWNED_STORAGE_KEY, owned, open);
 
   useEffect(() => {
     try {
@@ -679,6 +674,11 @@ export function FlowerWorkbenchModal({
       }}
     >
       <div className="flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-border bg-bg-secondary shadow-2xl">
+        {saveFailed && (
+          <p role="alert" className="border-b border-warning/30 bg-warning/10 px-6 py-2 text-sm text-warning">
+            {t('common.workbenchSaveFailed')}
+          </p>
+        )}
         {/* 顶部标题栏与页签切换 */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border bg-bg-secondary px-6 py-4">
           <div className="flex items-center gap-3.5 min-w-0">

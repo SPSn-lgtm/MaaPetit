@@ -1,6 +1,7 @@
 export default {
   // 通用
   common: {
+    workbenchSaveFailed: '收藏进度保存失败。本次更改可能在关闭客户端后丢失。',
     confirm: '确定',
     cancel: '取消',
     undo: '撤销',

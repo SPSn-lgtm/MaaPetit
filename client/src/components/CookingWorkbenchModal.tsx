@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
+import { useSaveWorkbenchProgress } from '@/hooks/useSaveWorkbenchProgress';
 import clsx from 'clsx';
 import {
   BookOpen,
@@ -79,14 +80,6 @@ function loadOwnedRecipes(): Set<string> {
     // 忽略本地存储读取异常，回退为空进度
   }
   return new Set();
-}
-
-function saveOwnedRecipes(owned: Set<string>): void {
-  try {
-    localStorage.setItem(OWNED_STORAGE_KEY, JSON.stringify([...owned]));
-  } catch {
-    // 忽略持久化异常
-  }
 }
 
 function QualityBadge({ quality }: { quality: DishQuality }) {
@@ -341,9 +334,7 @@ export function CookingWorkbenchModal({ open, onClose }: CookingWorkbenchModalPr
   const [collectionCategory, setCollectionCategory] = useState<DishCategoryId | 'all'>('all');
   const [collectionUnownedOnly, setCollectionUnownedOnly] = useState(false);
 
-  useEffect(() => {
-    saveOwnedRecipes(owned);
-  }, [owned]);
+  const saveFailed = useSaveWorkbenchProgress(OWNED_STORAGE_KEY, owned, open);
 
   useEffect(() => {
     if (!open) return;
@@ -494,6 +485,11 @@ export function CookingWorkbenchModal({ open, onClose }: CookingWorkbenchModalPr
       }}
     >
       <div className="flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-border bg-bg-secondary shadow-2xl">
+        {saveFailed && (
+          <p role="alert" className="border-b border-warning/30 bg-warning/10 px-6 py-2 text-sm text-warning">
+            {t('common.workbenchSaveFailed')}
+          </p>
+        )}
         {/* 顶部标题栏与页签切换 */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border bg-bg-secondary px-6 py-4">
           <div className="flex items-center gap-3.5 min-w-0">
