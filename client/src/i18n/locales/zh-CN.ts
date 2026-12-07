@@ -510,7 +510,11 @@ export default {
       taskFailed: '任务失败: {{name}}',
       stopTask: '停止任务',
       // 定时任务消息
-      scheduleStarting: '定时执行开始 [{{policy}}] {{time}}',
+      scheduleMissed: '错过定时任务 [{{policy}}] {{time}}',
+      scheduleBusy: '当前配置正在运行，跳过定时任务 [{{policy}}] {{time}}',
+      scheduleStarted: '定时任务已启动 [{{policy}}] {{time}}',
+      scheduleFailed: '定时任务未能启动 [{{policy}}] {{time}}',
+      scheduleStarting: '正在启动定时任务 [{{policy}}] {{time}}',
       // Agent 消息
       agentStarting: 'Agent 正在启动...',
       agentStarted: 'Agent 已启动',

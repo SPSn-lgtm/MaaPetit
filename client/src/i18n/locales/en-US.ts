@@ -525,7 +525,11 @@ export default {
       taskFailed: 'Task failed: {{name}}',
       stopTask: 'Stop Task',
       // Schedule messages
-      scheduleStarting: 'Scheduled execution started [{{policy}}] {{time}}',
+      scheduleMissed: 'Missed scheduled task [{{policy}}] {{time}}',
+      scheduleBusy: 'Scheduled task skipped because this tab is busy [{{policy}}] {{time}}',
+      scheduleStarted: 'Scheduled task started [{{policy}}] {{time}}',
+      scheduleFailed: 'Scheduled task could not start [{{policy}}] {{time}}',
+      scheduleStarting: 'Starting scheduled execution [{{policy}}] {{time}}',
       // Agent messages
       agentStarting: 'Agent starting...',
       agentStarted: 'Agent started',

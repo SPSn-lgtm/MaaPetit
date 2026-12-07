@@ -4,6 +4,7 @@
 
 ### 🚀 优化
 
+- (定时任务) 在运行日志中清晰区分并记录错过计划时间、当前标签页正忙跳过、定时任务已启动与启动失败四种状态，方便排查电脑休眠或任务冲突时的定时执行情况。 @SPSn-lgtm
 - (构建) `scripts/build.ps1` 支持工具链自动引导：Node 版本与 `.node-version` 不符时自动下载官方便携包到 `.build/node-portable/`（SHASUMS256 校验），cargo 缺失或与 `rust-toolchain.toml` 不符时经 rustup 安装到 `.build/`（`--no-modify-path`）；系统工具链版本正确时优先使用系统，CI 行为不变，clone 后一条命令即可从裸机构建。 @Daydreamer114
 
 ## [0.1.19-beta.1] - 2026-12-07
