@@ -555,7 +555,11 @@ export function ConnectionPanel() {
           // 有保存窗口但匹配失败，显示下拉框让用户选择
           setShowDeviceDropdown(true);
         } else {
-          setDeviceError(t('controller.noWindowsHint'));
+          const hint = await maaService.diagnoseWin32WindowSearch(
+            desktopWindowClassRegex,
+            desktopWindowTitleRegex,
+          );
+          if (isActiveInstance(instanceId)) setDeviceError(t(hint));
         }
       } else if (controllerType === 'WlRoots') {
         const sockets = await maaService.findWlrootsSockets();
@@ -1265,17 +1269,18 @@ export function ConnectionPanel() {
             handleSelectWindow(matched);
             return;
           }
-          // 没找到匹配的，显示错误提示
-          setDeviceError(
-            windows.length === 0
-              ? t('controller.noWindowsHint')
-              : t('controller.savedWindowNotFound'),
-          );
+          if (windows.length > 0) setDeviceError(t('controller.savedWindowNotFound'));
         }
 
         // 显示搜索结果供用户选择
         if (windows.length > 0) {
           setShowDeviceDropdown(true);
+        } else {
+          const hint = await maaService.diagnoseWin32WindowSearch(
+            desktopWindowClassRegex,
+            desktopWindowTitleRegex,
+          );
+          if (isActiveInstance(instanceId)) setDeviceError(t(hint));
         }
       } else if (controllerType === 'WlRoots') {
         const sockets = await maaService.findWlrootsSockets();

@@ -240,6 +240,23 @@ export const maaService = {
     }
   },
 
+  /** 窗口匹配失败后单独查询原因，保留正常搜索的连接缓存。 */
+  async diagnoseWin32WindowSearch(classRegex?: string, windowRegex?: string): Promise<string> {
+    if (!classRegex || !windowRegex) return 'controller.noWindowsHint';
+    try {
+      const reason = isTauri()
+        ? await invoke<string>('maa_diagnose_win32_windows', { classRegex, windowRegex })
+        : await apiGet<string>('/maa/windows?' + new URLSearchParams({
+            class_regex: classRegex,
+            window_regex: windowRegex,
+            diagnostics: 'true',
+          }).toString());
+      return 'controller.' + reason;
+    } catch {
+      return 'controller.noWindowsHint';
+    }
+  },
+
   /**
    * 查找 WlRoots 可用的 Wayland socket
    */

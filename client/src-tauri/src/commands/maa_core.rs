@@ -942,6 +942,27 @@ pub async fn find_win32_windows_impl(
     class_regex: Option<String>,
     window_regex: Option<String>,
 ) -> Result<Vec<Win32Window>, String> {
+    discover_desktop_windows(state, class_regex, window_regex, false)
+        .await
+        .map(|(windows, _)| windows)
+}
+
+pub async fn diagnose_win32_windows_impl(
+    state: Arc<MaaState>,
+    class_regex: Option<String>,
+    window_regex: Option<String>,
+) -> Result<&'static str, String> {
+    discover_desktop_windows(state, class_regex, window_regex, true)
+        .await
+        .map(|(_, reason)| reason)
+}
+
+async fn discover_desktop_windows(
+    state: Arc<MaaState>,
+    class_regex: Option<String>,
+    window_regex: Option<String>,
+    diagnostics: bool,
+) -> Result<(Vec<Win32Window>, &'static str), String> {
     super::maa_library::ensure_loaded(&state)?;
     tokio::task::spawn_blocking(move || {
         let class_re = class_regex.as_ref().and_then(|r| regex::Regex::new(r).ok());
@@ -1034,6 +1055,20 @@ pub async fn find_win32_windows_impl(
             })
             .collect();
 
+        if diagnostics {
+            let reason = match (class_re.as_ref(), window_re.as_ref()) {
+                (Some(class), Some(title)) if result_windows.is_empty() => {
+                    super::window_diagnostics::mismatch_reason(
+                        all_candidates.iter().filter(|window| window.visible).map(|window| {
+                            (class.is_match(&window.class_name), title.is_match(&window.window_name))
+                        }),
+                    )
+                }
+                _ => "noWindowsHint",
+            };
+            return Ok((result_windows, reason));
+        }
+
         if let Ok(mut cached) = state.cached_win32_windows.lock() {
             *cached = result_windows.clone();
         }
@@ -1106,7 +1141,7 @@ pub async fn find_win32_windows_impl(
             result_windows.len()
         );
 
-        Ok(result_windows)
+        Ok((result_windows, "noWindowsHint"))
     })
     .await
     .map_err(|e| e.to_string())?
@@ -1155,6 +1190,16 @@ pub async fn maa_find_win32_windows(
         class_regex, window_regex
     );
     find_win32_windows_impl(state.inner().clone(), class_regex, window_regex).await
+}
+
+/// 根据本次窗口枚举说明匹配失败原因，避免覆盖正常搜索缓存。
+#[tauri::command]
+pub async fn maa_diagnose_win32_windows(
+    state: State<'_, Arc<MaaState>>,
+    class_regex: Option<String>,
+    window_regex: Option<String>,
+) -> Result<&'static str, String> {
+    diagnose_win32_windows_impl(state.inner().clone(), class_regex, window_regex).await
 }
 
 /// 查找 WlRoots 可用的 Wayland socket（结果会缓存到 MaaState）

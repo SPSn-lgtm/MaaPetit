@@ -40,6 +40,7 @@ pub mod update;
 mod update_mirrors;
 pub mod user_routes;
 pub mod wardrobe_scoring;
+mod window_diagnostics;
 
 // 重新导出类型（供 lib.rs 使用）
 pub use app_config::AppConfigState;

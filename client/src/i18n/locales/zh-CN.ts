@@ -413,6 +413,10 @@ export default {
 
   // 控制器
   controller: {
+    noWindowCandidates: '未发现类名或标题符合条件的游戏窗口，请打开游戏主窗口后重试。',
+    windowClassMismatch: '找到了游戏标题，但窗口类名不匹配，请确认打开的是游戏主窗口。',
+    windowTitleMismatch: '找到了匹配类名的窗口，但游戏标题不匹配，请检查游戏是否已进入主窗口。',
+    windowFiltersMismatch: '类名和标题分别匹配了不同窗口，请确认游戏主窗口已经打开。',
     title: '控制器',
     selectController: '选择控制器',
     adb: 'Android 设备',

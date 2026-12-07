@@ -424,6 +424,10 @@ export default {
 
   // Controller
   controller: {
+    noWindowCandidates: 'No window matches the game title or window class. Open the main game window and try again.',
+    windowClassMismatch: 'The game title matches, but the window class does not. Check that the main game window is open.',
+    windowTitleMismatch: 'The window class matches, but the title does not. Check that the game has reached its main window.',
+    windowFiltersMismatch: 'The title and class match different windows. Check that the main game window is open.',
     title: 'Controller',
     selectController: 'Select Controller',
     adb: 'Android Device',

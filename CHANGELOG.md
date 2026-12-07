@@ -5,6 +5,7 @@
 ### 🚀 优化
 
 - (构建) `scripts/build.ps1` 支持工具链自动引导：Node 版本与 `.node-version` 不符时自动下载官方便携包到 `.build/node-portable/`（SHASUMS256 校验），cargo 缺失或与 `rust-toolchain.toml` 不符时经 rustup 安装到 `.build/`（`--no-modify-path`）；系统工具链版本正确时优先使用系统，CI 行为不变，clone 后一条命令即可从裸机构建。 @Daydreamer114
+- (窗口连接) 细化「未找到游戏窗口」时的诊断提示，区分未发现候选窗口、窗口类名不匹配、标题不匹配以及类名与标题分属不同窗口四种情况，便于快速定位连接问题。 @SPSn-lgtm
 
 ## [0.1.19-beta.1] - 2026-12-07
 

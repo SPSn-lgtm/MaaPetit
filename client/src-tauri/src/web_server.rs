@@ -25,8 +25,9 @@ use crate::commands::{
     app_config::AppConfigState,
     maa_agent::{start_tasks_impl, stop_agent_impl},
     maa_core::{
-        connect_controller_impl, destroy_instance_impl, find_adb_devices_impl,
-        find_gamescope_instances_impl, find_win32_windows_impl, find_wlroots_sockets_impl,
+        connect_controller_impl, destroy_instance_impl, diagnose_win32_windows_impl,
+        find_adb_devices_impl, find_gamescope_instances_impl, find_win32_windows_impl,
+        find_wlroots_sockets_impl,
         get_cached_image_impl, load_resource_impl, override_pipeline_impl, post_click_impl,
         post_screencap_impl, run_task_impl, stop_task_impl,
     },
@@ -685,6 +686,16 @@ async fn handle_get_win32_windows(
     let class_regex = params.get("class_regex").cloned();
     let window_regex = params.get("window_regex").cloned();
 
+    if params.get("diagnostics").is_some_and(|value| value == "true") {
+        return match diagnose_win32_windows_impl(state.maa_state, class_regex, window_regex).await {
+            Ok(reason) => Json(serde_json::json!(reason)).into_response(),
+            Err(e) => (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(serde_json::json!({ "error": e })),
+            )
+                .into_response(),
+        };
+    }
     match find_win32_windows_impl(state.maa_state, class_regex, window_regex).await {
         Ok(windows) => Json(serde_json::to_value(&windows).unwrap_or_default()).into_response(),
         Err(e) => (
