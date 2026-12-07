@@ -9,7 +9,6 @@ Focuses on daily must-dos identified from beta feedback + ed.obb ground truth:
 """
 from __future__ import annotations
 
-from datetime import datetime
 import re
 
 from .catalog import (
@@ -24,6 +23,7 @@ from .catalog import (
     classify_daily_mission,
     route_for_daily_mission,
 )
+from .clock import DAILY_RESET_HOUR, server_now
 from .runtime import Runtime
 
 _PERCENT_RE = re.compile(r"([+-]?\d{2,3})\s*%")
@@ -138,9 +138,9 @@ def run_star_express(runtime: Runtime, config: dict) -> ModuleResult:
 def run_crop_market(runtime: Runtime, config: dict) -> ModuleResult:
     """Inspect GeLian Crop Market prices (14 official crops) and sell only if ratio >= threshold."""
     min_ratio = int(config.get("crop_market_min_ratio", 0))
-    now_hour = datetime.now().astimezone().hour
+    now_hour = server_now().hour
     window_label = (
-        "晚市(20:00后)" if now_hour >= CROP_MARKET_PRICE_RESET_HOURS[1]
+        "晚市(20:00后)" if now_hour < DAILY_RESET_HOUR or now_hour >= CROP_MARKET_PRICE_RESET_HOURS[1]
         else "午市(12:00后)" if now_hour >= CROP_MARKET_PRICE_RESET_HOURS[0]
         else "早市(06:00后)"
     )

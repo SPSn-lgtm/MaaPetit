@@ -1,23 +1,29 @@
 """Game server reset clock (06:00 daily / Monday 06:00 weekly) & daily state tracking."""
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from account_state import load_account_state, save_account_state
 
 # Verified from ed.obb BRefreshPolicyCfg (slot 583):
 # id=1 / 1000 REFRESH_POLICY_TYPE_DAILY = 21600s -> 06:00 local server time.
+SERVER_TIMEZONE = timezone(timedelta(hours=8))
 DAILY_RESET_HOUR = 6
 WEEKLY_RESET_WEEKDAY = 0  # Monday
 MAX_RETAINED_DAYS = 14
 
 
-def _now(now: datetime | None = None) -> datetime:
-    return now if now is not None else datetime.now().astimezone()
+def server_now(now: datetime | None = None) -> datetime:
+    """Normalize an instant to the server clock. Naive input is server wall time."""
+    if now is None:
+        return datetime.now(SERVER_TIMEZONE)
+    if now.tzinfo is None:
+        return now.replace(tzinfo=SERVER_TIMEZONE)
+    return now.astimezone(SERVER_TIMEZONE)
 
 
 def server_day_start(now: datetime | None = None) -> datetime:
-    current = _now(now)
+    current = server_now(now)
     anchor = current.replace(hour=DAILY_RESET_HOUR, minute=0, second=0, microsecond=0)
     if current < anchor:
         anchor -= timedelta(days=1)
@@ -90,7 +96,7 @@ def record_module_result(
     day_map[module_id] = {
         "status": status,
         "summary": summary,
-        "updated_at": _now().isoformat(timespec="seconds"),
+        "updated_at": server_now().isoformat(timespec="seconds"),
     }
     # Prune old day buckets to keep account_state.json compact.
     keys = sorted(k for k in progress.keys() if isinstance(k, str))
