@@ -76,6 +76,7 @@ import { Toaster, toast } from 'sonner';
 import { loadWebUIAppearance, loadWebUILayout } from '@/services/appearanceStorage';
 import {
   clearPersistedRuntimeLogs,
+  flushPersistedRuntimeLogs,
   loadPersistedRuntimeLogs,
   mergeRuntimeLogs,
   persistRuntimeLogs,
@@ -1324,9 +1325,10 @@ function App() {
     initApp();
   }, []);
 
-  // beforeunload：刷新/关闭前强制保存一次配置，防止防抖窗口内的修改丢失
+  // beforeunload：刷新或关闭前刷盘，保存防抖窗口内的日志与配置
   useEffect(() => {
     const handleBeforeUnload = () => {
+      flushPersistedRuntimeLogs();
       if (isTauri()) {
         // Tauri 环境：取消防抖、立即同步触发保存
         flushSaveConfig();
