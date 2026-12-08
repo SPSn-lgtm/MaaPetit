@@ -124,6 +124,7 @@ export default {
 },
   // 通用
   common: {
+    workbenchSaveFailed: '收藏進度儲存失敗。本次變更可能在關閉用戶端後遺失。',
     confirm: '確定',
     cancel: '取消',
     undo: '復原',
@@ -540,6 +541,10 @@ export default {
 
   // 控制器
   controller: {
+    noWindowCandidates: '找不到類別名稱或標題符合條件的遊戲視窗，請開啟遊戲主視窗後再試一次。',
+    windowClassMismatch: '找到了遊戲標題，但視窗類別名稱不符，請確認開啟的是遊戲主視窗。',
+    windowTitleMismatch: '找到了類別名稱相符的視窗，但遊戲標題不符，請確認遊戲已進入主視窗。',
+    windowFiltersMismatch: '類別名稱和標題分別符合不同視窗，請確認遊戲主視窗已開啟。',
     title: '控制器',
     selectController: '選擇控制器',
     adb: 'Android 裝置',
@@ -636,6 +641,10 @@ export default {
       taskFailed: '任務失敗: {{name}}',
       stopTask: '停止任務',
       // 定時任務訊息
+      scheduleMissed: '錯過定時任務 [{{policy}}] {{time}}',
+      scheduleBusy: '目前設定正在執行，跳過定時任務 [{{policy}}] {{time}}',
+      scheduleStarted: '定時任務已啟動 [{{policy}}] {{time}}',
+      scheduleFailed: '定時任務未能啟動 [{{policy}}] {{time}}',
       scheduleStarting: '定時執行開始 [{{policy}}] {{time}}',
       // Agent 訊息
       agentStarting: 'Agent 正在啟動...',

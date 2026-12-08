@@ -124,6 +124,7 @@ export default {
 },
   // 공통
   common: {
+    workbenchSaveFailed: '수집 진행 상황을 저장하지 못했습니다. 앱을 닫으면 변경 사항이 사라질 수 있습니다.',
     confirm: '확인',
     cancel: '취소',
     undo: '실행 취소',
@@ -546,6 +547,10 @@ export default {
 
   // 컨트롤러
   controller: {
+    noWindowCandidates: '게임 제목이나 창 클래스가 일치하는 창을 찾지 못했습니다. 게임의 메인 창을 열고 다시 시도하세요.',
+    windowClassMismatch: '게임 제목은 일치하지만 창 클래스가 일치하지 않습니다. 게임의 메인 창이 열려 있는지 확인하세요.',
+    windowTitleMismatch: '창 클래스는 일치하지만 게임 제목이 일치하지 않습니다. 게임의 메인 창이 표시되는지 확인하세요.',
+    windowFiltersMismatch: '제목과 창 클래스가 서로 다른 창과 일치합니다. 게임의 메인 창이 열려 있는지 확인하세요.',
     title: '컨트롤러',
     selectController: '컨트롤러 선택',
     adb: 'Android 기기',
@@ -646,6 +651,10 @@ export default {
       taskFailed: '작업 실패: {{name}}',
       stopTask: '작업 중지',
       // 예약 메시지
+      scheduleMissed: '예약 시간이 지나 작업을 실행하지 못했습니다 [{{policy}}] {{time}}',
+      scheduleBusy: '이 탭에서 작업이 실행 중이므로 예약 작업을 건너뛰었습니다 [{{policy}}] {{time}}',
+      scheduleStarted: '예약 작업을 시작했습니다 [{{policy}}] {{time}}',
+      scheduleFailed: '예약 작업을 시작하지 못했습니다 [{{policy}}] {{time}}',
       scheduleStarting: '예약 실행 시작 [{{policy}}] {{time}}',
       // Agent 메시지
       agentStarting: 'Agent 시작 중...',

@@ -124,6 +124,7 @@ export default {
 },
   // 共通
   common: {
+    workbenchSaveFailed: 'コレクションの進捗を保存できませんでした。アプリを閉じると今回の変更が失われる可能性があります。',
     confirm: '確定',
     cancel: 'キャンセル',
     undo: '元に戻す',
@@ -550,6 +551,10 @@ export default {
 
   // コントローラー
   controller: {
+    noWindowCandidates: 'ゲームのタイトルまたはウィンドウクラスに一致するウィンドウが見つかりません。ゲームのメインウィンドウを開いて、もう一度お試しください。',
+    windowClassMismatch: 'ゲームのタイトルは一致しましたが、ウィンドウクラスが一致しません。ゲームのメインウィンドウが開いているか確認してください。',
+    windowTitleMismatch: 'ウィンドウクラスは一致しましたが、タイトルが一致しません。ゲームのメインウィンドウが表示されているか確認してください。',
+    windowFiltersMismatch: 'タイトルとウィンドウクラスがそれぞれ別のウィンドウに一致しました。ゲームのメインウィンドウが開いているか確認してください。',
     title: 'コントローラー',
     selectController: 'コントローラーを選択',
     adb: 'Android デバイス',
@@ -654,6 +659,10 @@ export default {
       taskFailed: 'タスクが失敗しました: {{name}}',
       stopTask: 'タスクを停止',
       // スケジュールメッセージ
+      scheduleMissed: '予定時刻を過ぎたためタスクを実行できませんでした [{{policy}}] {{time}}',
+      scheduleBusy: 'このタブは実行中のため、スケジュールされたタスクをスキップしました [{{policy}}] {{time}}',
+      scheduleStarted: 'スケジュールされたタスクを開始しました [{{policy}}] {{time}}',
+      scheduleFailed: 'スケジュールされたタスクを開始できませんでした [{{policy}}] {{time}}',
       scheduleStarting: 'スケジュール実行を開始 [{{policy}}] {{time}}',
       // Agent メッセージ
       agentStarting: 'Agent を起動中...',
